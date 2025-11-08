@@ -1,0 +1,7 @@
+{
+  "name": "clean-node-api",
+  "version": "1.0.0",
+  "main": "index.js",
+  "author": "Camilla Fernandes <mihf603@gmail.com>",
+  "license": "MIT"
+}
