@@ -11,7 +11,7 @@ const __dirname = path.dirname(__filename)
 const compat = new FlatCompat({
   baseDirectory: __dirname,
   recommendedConfig: js.configs.recommended,
-  allConfig: js.configs.all,
+  allConfig: js.configs.all
 })
 
 export default defineConfig([
@@ -20,15 +20,15 @@ export default defineConfig([
     extends: compat.extends(
       'eslint:recommended',
       'plugin:@typescript-eslint/recommended',
-      'plugin:prettier/recommended',
+      'plugin:prettier/recommended'
     ),
 
     plugins: {
-      '@typescript-eslint': typescriptEslint,
+      '@typescript-eslint': typescriptEslint
     },
 
     languageOptions: {
-      parser: tsParser,
+      parser: tsParser
     },
 
     rules: {
@@ -39,7 +39,7 @@ export default defineConfig([
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': 'off',
       '@typescript-eslint/explicit-function-return-type': 'off',
-      '@typescript-eslint/no-explicit-any': 'off',
-    },
-  },
+      '@typescript-eslint/no-explicit-any': 'off'
+    }
+  }
 ])
