@@ -5,7 +5,8 @@
   "author": "Camilla Fernandes <mihf603@gmail.com>",
   "license": "MIT",
   "scripts": {
-    "test": "jest",
+    "test": "jest --passWithNoTests",
+    "test:staged": "jest --passWithNoTests",
     "prepare": "husky install"
   },
   "devDependencies": {
@@ -15,18 +16,21 @@
     "@typescript-eslint/parser": "^8.46.3",
     "eslint": "^9.39.1",
     "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.4",
     "git-commit-msg-linter": "^5.0.8",
     "husky": "^8.0.0",
     "jest": "^30.2.0",
     "lint-staged": "^16.2.6",
     "prettier": "^3.6.2",
     "ts-jest": "^29.4.5",
+    "ts-node": "^10.9.2",
     "typescript": "^5.9.3"
   },
   "lint-staged": {
     "*.{js,jsx,ts,tsx}": [
       "eslint --quiet --fix",
       "prettier --write",
+      "yarn test:staged",
       "git add"
     ],
     "*.{json,js,ts,jsx,tsx,html}": [
