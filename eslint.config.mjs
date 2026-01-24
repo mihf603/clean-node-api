@@ -35,11 +35,12 @@ export default defineConfig([
       semi: ['error', 'never'],
       quotes: ['error', 'single'],
       'comma-dangle': ['error', 'never'],
-
+      'space-before-function-paren': ['off', 'always'],
       'no-unused-vars': 'off',
       '@typescript-eslint/no-unused-vars': 'off',
       '@typescript-eslint/explicit-function-return-type': 'off',
-      '@typescript-eslint/no-explicit-any': 'off'
+      '@typescript-eslint/no-explicit-any': 'off',
+      'prettier/prettier': 'off'
     }
   }
 ])
