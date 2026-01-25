@@ -2,7 +2,7 @@ import {
   AddAccountModel,
   AccountModel,
   Encrypter,
-  AddAccountRepository,
+  AddAccountRepository
 } from './db-add-account-protocols'
 import { DbAddAccount } from './db-add-account'
 
@@ -22,7 +22,7 @@ const makeAddAccountRepository = (): AddAccountRepository => {
         id: 'valid_id',
         name: 'valid_name',
         email: 'valid_email@email.com',
-        password: 'hashed_password',
+        password: 'hashed_password'
       }
 
       return Promise.resolve(fakeAccount)
@@ -46,7 +46,7 @@ const makeSut = (): SutTypes => {
   return {
     sut,
     encrypterStub,
-    addAccountRepositoryStub,
+    addAccountRepositoryStub
   }
 }
 
@@ -59,7 +59,7 @@ describe('DbAddAccount Usecase', () => {
     const accountData = {
       name: 'valid_name',
       email: 'valid_email@email.com',
-      password: 'valid_password',
+      password: 'valid_password'
     }
 
     await sut.add(accountData)
@@ -77,7 +77,7 @@ describe('DbAddAccount Usecase', () => {
     const accountData = {
       name: 'valid_name',
       email: 'valid_email@email.com',
-      password: 'valid_password',
+      password: 'valid_password'
     }
 
     const promise = sut.add(accountData)
@@ -92,14 +92,14 @@ describe('DbAddAccount Usecase', () => {
     const accountData = {
       name: 'valid_name',
       email: 'valid_email@email.com',
-      password: 'valid_password',
+      password: 'valid_password'
     }
 
     await sut.add(accountData)
     expect(addSpy).toHaveBeenCalledWith({
       name: 'valid_name',
       email: 'valid_email@email.com',
-      password: 'hashed_password',
+      password: 'hashed_password'
     })
   })
 
@@ -113,7 +113,7 @@ describe('DbAddAccount Usecase', () => {
     const accountData = {
       name: 'valid_name',
       email: 'valid_email@email.com',
-      password: 'valid_password',
+      password: 'valid_password'
     }
 
     const promise = sut.add(accountData)

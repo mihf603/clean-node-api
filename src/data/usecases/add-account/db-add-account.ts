@@ -3,7 +3,7 @@ import {
   AddAccountModel,
   AccountModel,
   Encrypter,
-  AddAccountRepository,
+  AddAccountRepository
 } from './db-add-account-protocols'
 
 export class DbAddAccount implements AddAccount {
@@ -18,7 +18,7 @@ export class DbAddAccount implements AddAccount {
   async add(accountData: AddAccountModel): Promise<AccountModel> {
     const hashedPassword = await this.encrypter.encrypt(accountData.password)
     await this.addAccountRepository.add(
-      Object.assign({}, accountData, { password: hashedPassword }),
+      Object.assign({}, accountData, { password: hashedPassword })
     )
     return null as unknown as AccountModel
   }
