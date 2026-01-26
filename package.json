@@ -20,6 +20,7 @@
   },
   "devDependencies": {
     "@shelf/jest-mongodb": "^6.0.2",
+    "@swc/core": "^1.15.10",
     "@types/bcrypt": "^6.0.0",
     "@types/jest": "^30.0.0",
     "@types/mongodb": "^4.0.7",
