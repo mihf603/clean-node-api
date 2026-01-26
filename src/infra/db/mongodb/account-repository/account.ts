@@ -10,10 +10,6 @@ export class AccountMongoRepository implements AddAccountRepository {
     const result = await accountCollection.insertOne(accountData)
     const account = await accountCollection.findOne({ _id: result.insertedId })
 
-    if (!account) throw new Error()
-
-    const { _id, ...accountWithoutId } = account
-
-    return Object.assign({}, accountWithoutId, { id: _id.toString() }) as AccountModel
+    return MongoHelper.map(account)
   }
 }

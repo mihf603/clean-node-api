@@ -1,4 +1,5 @@
-import { MongoClient } from 'mongodb'
+import { Collection, MongoClient } from 'mongodb'
+import { AccountModel } from '../../../../domain/models/account'
 
 export const MongoHelper = {
   client: null as unknown as MongoClient,
@@ -15,5 +16,10 @@ export const MongoHelper = {
 
   getCollection(name: string) {
     return this.client.db().collection(name)
+  },
+
+  map(data: any): any {
+    const { _id, ...dataWithoutId } = data
+    return Object.assign({}, dataWithoutId, { id: _id.toString() })
   }
 }
