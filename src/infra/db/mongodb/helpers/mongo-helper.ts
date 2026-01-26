@@ -1,5 +1,4 @@
-import { Collection, MongoClient } from 'mongodb'
-import { AccountModel } from '../../../../domain/models/account'
+import { MongoClient } from 'mongodb'
 
 export const MongoHelper = {
   client: null as unknown as MongoClient,
